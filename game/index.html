@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nonogram Solver — paint by numbers, solved fast</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Nonogram Solver</h1>
+  <p class="sub">Paint-by-numbers, solved by exact line DP + probing + search. No network, no tracking — everything runs in this page.</p>
+</header>
+<main>
+  <section class="panel" id="controls">
+    <label>Puzzle
+      <select id="puzzleSelect"></select>
+    </label>
+    <div class="buttons">
+      <button id="solveBtn" type="button">Solve</button>
+      <button id="checkBtn" type="button">Check</button>
+      <button id="clearBtn" type="button">Clear</button>
+      <button id="editorBtn" type="button">Draw your own</button>
+    </div>
+    <p id="status" class="status">Pick a puzzle, then Solve.</p>
+    <dl id="stats" class="stats"></dl>
+    <div class="how">
+      <h2>How it solves</h2>
+      <ol>
+        <li><b>Line DP</b> — every row and column is solved exactly by forward/backward dynamic programming over its block clues.</li>
+        <li><b>Propagation</b> — solved cells feed the crossing lines until nothing moves.</li>
+        <li><b>Probing</b> — each unknown cell is tried both ways; a contradiction rules a value out, and cells both trials agree on are kept.</li>
+        <li><b>Search</b> — branches on the placements of the line with the fewest placements, with propagation at every node.</li>
+      </ol>
+      <p>Deterministic: the same puzzle always gives the same answer.</p>
+    </div>
+  </section>
+  <section class="panel" id="boardWrap">
+    <div id="board" class="board"></div>
+    <p id="editorHint" class="hint" hidden>Click cells to draw, then press “Make puzzle” to turn the drawing into clues.</p>
+    <div class="buttons" id="editorBar" hidden>
+      <button id="makePuzzleBtn" type="button">Make puzzle</button>
+      <button id="backBtn" type="button">Back to puzzles</button>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Built for the make.fun “Build the best nonogram solver” bounty. The same engine answers the bounty’s puzzle sets from the command line.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
